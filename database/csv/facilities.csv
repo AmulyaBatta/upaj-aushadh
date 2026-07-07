@@ -1,0 +1,8 @@
+facility_id,facility_name,facility_type,district,state,latitude,longitude,total_beds,available_beds,status
+1,PHC Pedanandipadu,PHC,Guntur,Andhra Pradesh,16.0394,80.2642,6,2,RED
+2,PHC Mangalagiri,PHC,Guntur,Andhra Pradesh,16.432,80.562,6,4,GREEN
+3,PHC Amaravathi,PHC,Guntur,Andhra Pradesh,16.5744,80.3575,6,3,YELLOW
+4,PHC Tadikonda,PHC,Guntur,Andhra Pradesh,16.4258,80.4497,6,1,YELLOW
+5,PHC Ponnur,PHC,Guntur,Andhra Pradesh,16.0664,80.5567,6,5,GREEN
+6,CHC Tenali,CHC,Guntur,Andhra Pradesh,16.2435,80.6482,30,12,GREEN
+7,CHC Sattenapalli,CHC,Guntur,Andhra Pradesh,16.3957,80.1504,30,8,YELLOW

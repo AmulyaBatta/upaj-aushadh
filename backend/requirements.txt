@@ -1,0 +1,51 @@
+# ==============================================================================
+# UPAJ-AUSHADH Backend Prototype Dependencies
+# ==============================================================================
+
+# FastAPI & Web Server
+fastapi
+uvicorn
+python-multipart
+
+# Database Layer
+sqlalchemy
+psycopg2-binary
+
+# Authentication & Security
+python-jose[cryptography]
+passlib[bcrypt]
+bcrypt
+python-dotenv
+
+# Validation & Schemas
+pydantic
+email-validator
+
+# AI & Data Science
+numpy
+pandas
+scikit-learn
+
+# Computer Vision & Face Verification
+opencv-python
+# face_recognition  # Optional for production (Requires CMake/dlib)
+Pillow
+
+# Barcode Scanning & Generation
+pyzbar
+qrcode
+
+# PDF Document Generation
+reportlab
+
+# GPS & Location Mapping
+geopy
+
+# HTTP Client Utilities
+requests
+httpx
+
+# Development & Testing
+pytest
+black
+isort

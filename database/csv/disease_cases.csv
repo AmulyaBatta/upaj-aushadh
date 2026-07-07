@@ -1,0 +1,151 @@
+case_id,district,date,disease_name,reported_cases
+1,Guntur,2026-06-07,Dengue,5
+2,Guntur,2026-06-07,Malaria,3
+3,Guntur,2026-06-07,Typhoid,4
+4,Guntur,2026-06-07,Seasonal Fever,33
+5,Guntur,2026-06-07,Respiratory Infection,21
+6,Guntur,2026-06-08,Dengue,2
+7,Guntur,2026-06-08,Malaria,7
+8,Guntur,2026-06-08,Typhoid,6
+9,Guntur,2026-06-08,Seasonal Fever,34
+10,Guntur,2026-06-08,Respiratory Infection,23
+11,Guntur,2026-06-09,Dengue,1
+12,Guntur,2026-06-09,Malaria,3
+13,Guntur,2026-06-09,Typhoid,5
+14,Guntur,2026-06-09,Seasonal Fever,52
+15,Guntur,2026-06-09,Respiratory Infection,25
+16,Guntur,2026-06-10,Dengue,2
+17,Guntur,2026-06-10,Malaria,3
+18,Guntur,2026-06-10,Typhoid,7
+19,Guntur,2026-06-10,Seasonal Fever,41
+20,Guntur,2026-06-10,Respiratory Infection,30
+21,Guntur,2026-06-11,Dengue,7
+22,Guntur,2026-06-11,Malaria,5
+23,Guntur,2026-06-11,Typhoid,7
+24,Guntur,2026-06-11,Seasonal Fever,39
+25,Guntur,2026-06-11,Respiratory Infection,23
+26,Guntur,2026-06-12,Dengue,6
+27,Guntur,2026-06-12,Malaria,8
+28,Guntur,2026-06-12,Typhoid,3
+29,Guntur,2026-06-12,Seasonal Fever,47
+30,Guntur,2026-06-12,Respiratory Infection,29
+31,Guntur,2026-06-13,Dengue,7
+32,Guntur,2026-06-13,Malaria,7
+33,Guntur,2026-06-13,Typhoid,4
+34,Guntur,2026-06-13,Seasonal Fever,37
+35,Guntur,2026-06-13,Respiratory Infection,25
+36,Guntur,2026-06-14,Dengue,6
+37,Guntur,2026-06-14,Malaria,3
+38,Guntur,2026-06-14,Typhoid,4
+39,Guntur,2026-06-14,Seasonal Fever,35
+40,Guntur,2026-06-14,Respiratory Infection,29
+41,Guntur,2026-06-15,Dengue,7
+42,Guntur,2026-06-15,Malaria,6
+43,Guntur,2026-06-15,Typhoid,6
+44,Guntur,2026-06-15,Seasonal Fever,46
+45,Guntur,2026-06-15,Respiratory Infection,28
+46,Guntur,2026-06-16,Dengue,5
+47,Guntur,2026-06-16,Malaria,5
+48,Guntur,2026-06-16,Typhoid,6
+49,Guntur,2026-06-16,Seasonal Fever,43
+50,Guntur,2026-06-16,Respiratory Infection,26
+51,Guntur,2026-06-17,Dengue,9
+52,Guntur,2026-06-17,Malaria,8
+53,Guntur,2026-06-17,Typhoid,7
+54,Guntur,2026-06-17,Seasonal Fever,39
+55,Guntur,2026-06-17,Respiratory Infection,20
+56,Guntur,2026-06-18,Dengue,10
+57,Guntur,2026-06-18,Malaria,5
+58,Guntur,2026-06-18,Typhoid,7
+59,Guntur,2026-06-18,Seasonal Fever,32
+60,Guntur,2026-06-18,Respiratory Infection,29
+61,Guntur,2026-06-19,Dengue,11
+62,Guntur,2026-06-19,Malaria,4
+63,Guntur,2026-06-19,Typhoid,3
+64,Guntur,2026-06-19,Seasonal Fever,48
+65,Guntur,2026-06-19,Respiratory Infection,21
+66,Guntur,2026-06-20,Dengue,10
+67,Guntur,2026-06-20,Malaria,3
+68,Guntur,2026-06-20,Typhoid,7
+69,Guntur,2026-06-20,Seasonal Fever,41
+70,Guntur,2026-06-20,Respiratory Infection,30
+71,Guntur,2026-06-21,Dengue,10
+72,Guntur,2026-06-21,Malaria,4
+73,Guntur,2026-06-21,Typhoid,5
+74,Guntur,2026-06-21,Seasonal Fever,49
+75,Guntur,2026-06-21,Respiratory Infection,24
+76,Guntur,2026-06-22,Dengue,13
+77,Guntur,2026-06-22,Malaria,8
+78,Guntur,2026-06-22,Typhoid,5
+79,Guntur,2026-06-22,Seasonal Fever,40
+80,Guntur,2026-06-22,Respiratory Infection,29
+81,Guntur,2026-06-23,Dengue,11
+82,Guntur,2026-06-23,Malaria,3
+83,Guntur,2026-06-23,Typhoid,7
+84,Guntur,2026-06-23,Seasonal Fever,36
+85,Guntur,2026-06-23,Respiratory Infection,20
+86,Guntur,2026-06-24,Dengue,13
+87,Guntur,2026-06-24,Malaria,7
+88,Guntur,2026-06-24,Typhoid,5
+89,Guntur,2026-06-24,Seasonal Fever,48
+90,Guntur,2026-06-24,Respiratory Infection,23
+91,Guntur,2026-06-25,Dengue,11
+92,Guntur,2026-06-25,Malaria,3
+93,Guntur,2026-06-25,Typhoid,8
+94,Guntur,2026-06-25,Seasonal Fever,36
+95,Guntur,2026-06-25,Respiratory Infection,29
+96,Guntur,2026-06-26,Dengue,15
+97,Guntur,2026-06-26,Malaria,3
+98,Guntur,2026-06-26,Typhoid,7
+99,Guntur,2026-06-26,Seasonal Fever,40
+100,Guntur,2026-06-26,Respiratory Infection,30
+101,Guntur,2026-06-27,Dengue,12
+102,Guntur,2026-06-27,Malaria,8
+103,Guntur,2026-06-27,Typhoid,6
+104,Guntur,2026-06-27,Seasonal Fever,37
+105,Guntur,2026-06-27,Respiratory Infection,21
+106,Guntur,2026-06-28,Dengue,18
+107,Guntur,2026-06-28,Malaria,6
+108,Guntur,2026-06-28,Typhoid,5
+109,Guntur,2026-06-28,Seasonal Fever,47
+110,Guntur,2026-06-28,Respiratory Infection,25
+111,Guntur,2026-06-29,Dengue,13
+112,Guntur,2026-06-29,Malaria,8
+113,Guntur,2026-06-29,Typhoid,7
+114,Guntur,2026-06-29,Seasonal Fever,42
+115,Guntur,2026-06-29,Respiratory Infection,24
+116,Guntur,2026-06-30,Dengue,14
+117,Guntur,2026-06-30,Malaria,7
+118,Guntur,2026-06-30,Typhoid,3
+119,Guntur,2026-06-30,Seasonal Fever,42
+120,Guntur,2026-06-30,Respiratory Infection,27
+121,Guntur,2026-07-01,Dengue,14
+122,Guntur,2026-07-01,Malaria,5
+123,Guntur,2026-07-01,Typhoid,4
+124,Guntur,2026-07-01,Seasonal Fever,37
+125,Guntur,2026-07-01,Respiratory Infection,30
+126,Guntur,2026-07-02,Dengue,20
+127,Guntur,2026-07-02,Malaria,3
+128,Guntur,2026-07-02,Typhoid,8
+129,Guntur,2026-07-02,Seasonal Fever,49
+130,Guntur,2026-07-02,Respiratory Infection,22
+131,Guntur,2026-07-03,Dengue,17
+132,Guntur,2026-07-03,Malaria,3
+133,Guntur,2026-07-03,Typhoid,4
+134,Guntur,2026-07-03,Seasonal Fever,33
+135,Guntur,2026-07-03,Respiratory Infection,20
+136,Guntur,2026-07-04,Dengue,20
+137,Guntur,2026-07-04,Malaria,4
+138,Guntur,2026-07-04,Typhoid,6
+139,Guntur,2026-07-04,Seasonal Fever,48
+140,Guntur,2026-07-04,Respiratory Infection,24
+141,Guntur,2026-07-05,Dengue,19
+142,Guntur,2026-07-05,Malaria,5
+143,Guntur,2026-07-05,Typhoid,6
+144,Guntur,2026-07-05,Seasonal Fever,46
+145,Guntur,2026-07-05,Respiratory Infection,21
+146,Guntur,2026-07-06,Dengue,23
+147,Guntur,2026-07-06,Malaria,6
+148,Guntur,2026-07-06,Typhoid,8
+149,Guntur,2026-07-06,Seasonal Fever,47
+150,Guntur,2026-07-06,Respiratory Infection,20

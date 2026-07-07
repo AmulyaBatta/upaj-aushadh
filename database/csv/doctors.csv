@@ -1,0 +1,46 @@
+employee_id,facility_id,employee_name,role,attendance_status,check_in_time,check_out_time,phone,email
+1,1,Dr. Ramesh Babu,Superintendent,ABSENT,,,9988776601,drrameshbabu@ap.gov.in
+2,2,Dr. Prasad Rao,Superintendent,PRESENT,09:00:00,16:00:00,9988776602,drprasadrao@ap.gov.in
+3,3,Dr. A. Madhav,Superintendent,ABSENT,,,9988776603,dramadhav@ap.gov.in
+4,4,Dr. Kavitha Lakshmi,Superintendent,PRESENT,09:00:00,16:00:00,9988776604,drkavithalakshmi@ap.gov.in
+5,5,Dr. Ramana Murthy,Superintendent,LATE,09:35:00,16:15:00,9988776605,drramanamurthy@ap.gov.in
+6,6,Dr. Prasanna Kumar,Superintendent,LATE,09:35:00,16:15:00,9988776606,drprasannakumar@ap.gov.in
+7,7,Dr. S. K. Nayak,Superintendent,PRESENT,09:00:00,16:00:00,9988776607,drsknayak@ap.gov.in
+8,6,Dr. K. Srilatha,Doctor,PRESENT,09:00:00,16:00:00,9988776608,drksrilatha@ap.gov.in
+9,1,Dr. Rajesh Kumar,Doctor,LATE,09:35:00,16:15:00,9988776609,drrajeshkumar@ap.gov.in
+10,3,Dr. M. Sridhar,Doctor,PRESENT,09:00:00,16:00:00,9988776610,drmsridhar@ap.gov.in
+11,6,Dr. G. Prasanna,Doctor,PRESENT,09:00:00,16:00:00,9988776611,drgprasanna@ap.gov.in
+12,3,Dr. A. Kiran,Doctor,ABSENT,,,9988776612,drakiran@ap.gov.in
+13,6,Dr. V. Sandeep,Doctor,LATE,09:35:00,16:15:00,9988776613,drvsandeep@ap.gov.in
+14,6,Dr. P. Swathi,Doctor,PRESENT,09:00:00,16:00:00,9988776614,drpswathi@ap.gov.in
+15,5,Dr. B. Anil,Doctor,ABSENT,,,9988776615,drbanil@ap.gov.in
+16,5,Dr. D. Sneha,Doctor,PRESENT,09:00:00,16:00:00,9988776616,drdsneha@ap.gov.in
+17,3,Dr. J. Venkatesh,Medical Officer,ABSENT,,,9988776617,drjvenkatesh@ap.gov.in
+18,6,Dr. R. Divya,Medical Officer,PRESENT,09:00:00,16:00:00,9988776618,drrdivya@ap.gov.in
+19,6,Dr. K. Harish,Medical Officer,PRESENT,09:00:00,16:00:00,9988776619,drkharish@ap.gov.in
+20,7,M. Srinivasa Rao,Pharmacist,PRESENT,09:00:00,16:00:00,9988776620,msrinivasarao@ap.gov.in
+21,5,G. Lakshmi,Pharmacist,PRESENT,09:00:00,16:00:00,9988776621,glakshmi@ap.gov.in
+22,4,S. K. Vali,Pharmacist,PRESENT,09:00:00,16:00:00,9988776622,skvali@ap.gov.in
+23,1,P. Venkateswarlu,Pharmacist,PRESENT,09:00:00,16:00:00,9988776623,pvenkateswarlu@ap.gov.in
+24,6,D. Srinivasa Rao,Pharmacist,LATE,09:35:00,16:15:00,9988776624,dsrinivasarao@ap.gov.in
+25,7,P. Mary,Duty Nurse,ABSENT,,,9988776625,pmary@ap.gov.in
+26,7,Latha Reddy,Duty Nurse,ABSENT,,,9988776626,lathareddy@ap.gov.in
+27,2,M. Anuradha,Duty Nurse,PRESENT,09:00:00,16:00:00,9988776627,manuradha@ap.gov.in
+28,5,K. Vijaya,Duty Nurse,LATE,09:35:00,16:15:00,9988776628,kvijaya@ap.gov.in
+29,6,S. Sunitha,Duty Nurse,ABSENT,,,9988776629,ssunitha@ap.gov.in
+30,2,R. Kamala,Duty Nurse,PRESENT,09:00:00,16:00:00,9988776630,rkamala@ap.gov.in
+31,6,T. Mercy,Duty Nurse,PRESENT,09:00:00,16:00:00,9988776631,tmercy@ap.gov.in
+32,7,J. Krupa,Duty Nurse,ABSENT,,,9988776632,jkrupa@ap.gov.in
+33,4,D. Sarada,Duty Nurse,PRESENT,09:00:00,16:00:00,9988776633,dsarada@ap.gov.in
+34,3,T. Radha,Registration Clerk,ABSENT,,,9988776634,tradha@ap.gov.in
+35,4,K. Swetha,Registration Clerk,PRESENT,09:00:00,16:00:00,9988776635,kswetha@ap.gov.in
+36,1,V. Suresh,Registration Clerk,PRESENT,09:00:00,16:00:00,9988776636,vsuresh@ap.gov.in
+37,1,P. Naidu,Registration Clerk,PRESENT,09:00:00,16:00:00,9988776637,pnaidu@ap.gov.in
+38,3,B. Ramu,Registration Clerk,PRESENT,09:00:00,16:00:00,9988776638,bramu@ap.gov.in
+39,6,M. Koteswara Rao,Registration Clerk,LATE,09:35:00,16:15:00,9988776639,mkoteswararao@ap.gov.in
+40,1,K. Anji Reddy,Lab Technician,LATE,09:35:00,16:15:00,9988776640,kanjireddy@ap.gov.in
+41,4,P. Venkat,Lab Technician,ABSENT,,,9988776641,pvenkat@ap.gov.in
+42,4,G. Ramesh,Lab Technician,PRESENT,09:00:00,16:00:00,9988776642,gramesh@ap.gov.in
+43,5,S. Madhavi,Lab Technician,PRESENT,09:00:00,16:00:00,9988776643,smadhavi@ap.gov.in
+44,7,T. Krishna,Lab Technician,PRESENT,09:00:00,16:00:00,9988776644,tkrishna@ap.gov.in
+45,1,N. Mohan,Lab Technician,PRESENT,09:00:00,16:00:00,9988776645,nmohan@ap.gov.in

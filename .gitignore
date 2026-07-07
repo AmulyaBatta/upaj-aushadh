@@ -1,0 +1,66 @@
+# ==============================================================================
+# UPAJ-AUSHADH PROJECT GITIGNORE RULES
+# ==============================================================================
+
+# 1. Python Cache & Compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.pyo
+
+# 2. Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+*.venv
+
+# 3. Environment variables & credentials files (Do NOT ignore .env.example)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.cert
+
+# 4. Databases & Temporary stores
+*.db
+*.sqlite3
+postgres-data/
+*.sql.gz
+*.sql.tar
+
+# 5. Node.js & Next.js builds
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+
+# 6. Static files & Generated reports
+static/reports/*
+!static/reports/.gitkeep
+C:\Users\amuly\.gemini\antigravity\brain\*
+logs/
+*.log
+
+# 7. IDE Configurations
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# 8. OS System Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini

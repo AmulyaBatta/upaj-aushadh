@@ -1,0 +1,27 @@
+id,facility_id,worker_name,role,date,check_in_time,check_out_time,latitude,longitude,is_present,status
+1,1,Dr. Rajesh Kumar,Doctor,2026-07-01,08:55:00,16:30:00,17.8632,83.3341,TRUE,Present
+2,1,Dr. Rajesh Kumar,Doctor,2026-07-02,09:15:00,16:45:00,17.8630,83.3343,TRUE,Late
+3,1,Dr. Rajesh Kumar,Doctor,2026-07-03,08:50:00,17:00:00,17.8631,83.3342,TRUE,Present
+4,1,Srinivas Rao,Pharmacist,2026-07-01,08:45:00,16:00:00,17.8633,83.3340,TRUE,Present
+5,1,Srinivas Rao,Pharmacist,2026-07-02,08:50:00,16:05:00,17.8631,83.3342,TRUE,Present
+6,1,Srinivas Rao,Pharmacist,2026-07-03,09:30:00,,17.5000,83.0000,FALSE,Absent
+7,2,Dr. Kavitha Lakshmi,Doctor,2026-07-01,08:58:00,16:35:00,17.8094,83.2035,TRUE,Present
+8,2,Dr. Kavitha Lakshmi,Doctor,2026-07-02,09:05:00,16:40:00,17.8092,83.2037,TRUE,Present
+9,2,Latha Reddy,Duty Nurse,2026-07-01,07:55:00,15:00:00,17.8093,83.2036,TRUE,Present
+10,2,Latha Reddy,Duty Nurse,2026-07-02,08:02:00,15:10:00,17.8091,83.2038,TRUE,Present
+11,3,Dr. M. Sridhar,Superintendent,2026-07-01,09:00:00,17:00:00,17.8904,83.4442,TRUE,Present
+12,3,Dr. M. Sridhar,Superintendent,2026-07-02,08:55:00,17:05:00,17.8903,83.4441,TRUE,Present
+13,3,K. Swetha,Registration Clerk,2026-07-01,09:00:00,16:00:00,17.8905,83.4443,TRUE,Present
+14,3,K. Swetha,Registration Clerk,2026-07-02,09:02:00,16:05:00,17.8902,83.4440,TRUE,Present
+15,3,P. Venkat,Lab Technician,2026-07-01,08:40:00,15:45:00,17.8904,83.4442,TRUE,Present
+16,3,P. Venkat,Lab Technician,2026-07-02,08:45:00,15:50:00,17.8906,83.4444,TRUE,Present
+17,4,Dr. G. Prasanna,Doctor,2026-07-01,08:52:00,16:30:00,16.4321,80.5621,TRUE,Present
+18,4,Dr. G. Prasanna,Doctor,2026-07-02,,,,,FALSE,Absent
+19,5,Dr. Ramana Murthy,Superintendent,2026-07-01,08:50:00,17:00:00,16.4801,80.6001,TRUE,Present
+20,5,Dr. Ramana Murthy,Superintendent,2026-07-02,08:58:00,17:15:00,16.4802,80.6000,TRUE,Present
+21,6,V. Suresh,Registration Clerk,2026-07-01,08:55:00,16:00:00,16.5745,80.3576,TRUE,Present
+22,6,V. Suresh,Registration Clerk,2026-07-02,08:58:00,16:05:00,16.5743,80.3574,TRUE,Present
+23,7,Dr. A. Madhav,Superintendent,2026-07-01,09:00:00,17:00:00,12.7500,78.3667,TRUE,Present
+24,7,Dr. A. Madhav,Superintendent,2026-07-02,09:10:00,17:10:00,12.7501,78.3668,TRUE,Present
+25,8,M. Anuradha,Duty Nurse,2026-07-01,07:50:00,15:00:00,13.5834,79.3168,TRUE,Present
+26,8,M. Anuradha,Duty Nurse,2026-07-02,07:55:00,15:05:00,13.5832,79.3166,TRUE,Present
