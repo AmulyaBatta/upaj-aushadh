@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { t } from "@/context/LanguageContext";
 import { 
   Camera, 
   MapPin, 
@@ -121,8 +122,7 @@ export function AttendanceForm({
             onClick={handleMarkAttendance}
             className="w-full rounded-xl bg-teal-500 hover:bg-teal-600 py-3 text-xs font-black text-slate-955 tracking-wider uppercase transition-all shadow-md shadow-teal-500/10 flex items-center justify-center gap-1.5"
           >
-            <Camera className="h-4 w-4" /> Mark Attendance
-          </button>
+            <Camera className="h-4 w-4" />{t("Mark Attendance")}</button>
         </div>
       )}
 

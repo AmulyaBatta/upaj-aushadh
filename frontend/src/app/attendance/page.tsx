@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { t } from "@/context/LanguageContext";
 import { 
   MapPin, 
   Camera, 
@@ -253,8 +254,7 @@ export default function AttendancePage() {
                 onClick={() => setIsCameraModalOpen(true)}
                 className="w-full rounded-xl bg-teal-500 hover:bg-teal-600 py-3.5 text-xs font-black text-slate-950 flex items-center justify-center gap-2 transition-all shadow-md shadow-teal-500/10"
               >
-                <Camera className="h-4 w-4" /> Mark Attendance
-              </button>
+                <Camera className="h-4 w-4" />{t("Mark Attendance")}</button>
             ) : (
               <div className="rounded-xl border border-emerald-950/60 bg-emerald-950/10 p-3.5 text-center text-xs font-bold text-emerald-400 border-dashed">
                 ✓ Check-In Confirmed

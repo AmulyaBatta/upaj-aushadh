@@ -1,7 +1,10 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
+
+const Navbar = dynamic(() => import("../components/Navbar/Navbar").then((mod) => mod.Navbar), { ssr: false });
 
 export interface UserProfile {
   id: number;
@@ -18,6 +21,8 @@ export interface UserProfile {
 
 interface AuthContextType {
   currentUser: UserProfile | null;
+  user: UserProfile | null;
+  role: string | null;
   isAuthenticated: boolean;
   loading: boolean;
   token: string | null;
@@ -102,6 +107,42 @@ const mockUsers: Record<string, UserProfile> = {
     district: "Guntur",
     state: "Andhra Pradesh",
     preferredLanguage: "English"
+  },
+  "labtech@upaj.in": {
+    id: 7,
+    name: "H. Ramakrishna",
+    email: "labtech@upaj.in",
+    phone: "9876543216",
+    role: "LAB_TECHNICIAN",
+    facilityType: "PHC",
+    facilityName: "PHC Amaravathi",
+    district: "Guntur",
+    state: "Andhra Pradesh",
+    preferredLanguage: "English"
+  },
+  "ambulance@upaj.in": {
+    id: 8,
+    name: "Y. Srinivasa Rao",
+    email: "ambulance@upaj.in",
+    phone: "9876543217",
+    role: "AMBULANCE_DRIVER",
+    facilityType: "Transport",
+    facilityName: "Guntur Emergency Fleet",
+    district: "Guntur",
+    state: "Andhra Pradesh",
+    preferredLanguage: "English"
+  },
+  "supply@upaj.in": {
+    id: 9,
+    name: "G. Venkateswarlu",
+    email: "supply@upaj.in",
+    phone: "9876543218",
+    role: "SUPPLY_DRIVER",
+    facilityType: "Logistics",
+    facilityName: "NHM Guntur Depot",
+    district: "Guntur",
+    state: "Andhra Pradesh",
+    preferredLanguage: "English"
   }
 };
 
@@ -181,11 +222,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setIsAuthenticated(false);
     
     if (typeof window !== "undefined") {
-      localStorage.removeItem("upaj_token");
-      localStorage.removeItem("upaj_user");
+      localStorage.clear();
+      sessionStorage.clear();
     }
     
-    // Redirect to login page
+    // Redirect immediately to "/"
     router.push("/");
   };
 
@@ -199,9 +240,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const pathname = usePathname();
+  const showNavbar = pathname && (
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/inventory") ||
+    pathname.startsWith("/reports") ||
+    pathname.startsWith("/stock-request") ||
+    pathname.startsWith("/attendance")
+  );
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      const existingStyle = document.getElementById("global-header-hide-style");
+      if (existingStyle) {
+        existingStyle.remove();
+      }
+
+      if (isAuthenticated && showNavbar) {
+        const style = document.createElement("style");
+        style.id = "global-header-hide-style";
+        style.innerHTML = `
+          /* Hide internal headers dynamically */
+          div.min-h-screen > header:not(.sticky-navbar),
+          div.min-h-screen > nav:not(.sticky-navbar) {
+            display: none !important;
+          }
+        `;
+        document.head.appendChild(style);
+      }
+    }
+  }, [isAuthenticated, showNavbar]);
+
   return (
     <AuthContext.Provider value={{
       currentUser,
+      user: currentUser,
+      role: currentUser?.role || null,
       isAuthenticated,
       loading,
       token,
@@ -210,6 +284,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       signup,
       updateUser
     }}>
+      {showNavbar && <Navbar />}
       {children}
     </AuthContext.Provider>
   );

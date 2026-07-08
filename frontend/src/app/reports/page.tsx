@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { t } from "@/context/LanguageContext";
 import { 
   FileText, 
   Download, 
@@ -117,9 +118,7 @@ export default function ReportsPage() {
           <div className="flex items-center gap-3">
             <span className="text-xl">📊</span>
             <div>
-              <h1 className="text-sm font-bold tracking-wider text-slate-400 uppercase">
-                Reports Center
-              </h1>
+              <h1 className="text-sm font-bold tracking-wider text-slate-400 uppercase">{t("Reports Center")}</h1>
               <p className="text-sm font-extrabold text-slate-205">
                 Centralized Health Analytics Desk
               </p>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "./AuthContext";
 
 type RoleType = 
@@ -57,7 +57,7 @@ const rolePermissions: Record<RoleType, string[]> = {
 
 export function RoleProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthenticated, loading } = useAuth();
 
   const [currentRole, setCurrentRole] = useState<RoleType | null>(null);
   const [dashboardRoute, setDashboardRoute] = useState<string | null>(null);
@@ -81,6 +81,28 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
     }
   }, [currentUser]);
 
+  const pathname = usePathname();
+
+  // Global Route Guard Redirects
+  useEffect(() => {
+    if (loading) return;
+
+    const isDashboardRoute = pathname && pathname.startsWith("/dashboard");
+    
+    if (isDashboardRoute) {
+      if (!isAuthenticated) {
+        router.push("/");
+      } else if (currentUser && dashboardRoute) {
+        const assignedRoute = dashboardRoute;
+        const currentPathBase = pathname.split("/").slice(0, 3).join("/"); // e.g. /dashboard/dmo
+        
+        if (assignedRoute !== currentPathBase) {
+          router.push(assignedRoute);
+        }
+      }
+    }
+  }, [pathname, isAuthenticated, loading, currentUser, dashboardRoute, router]);
+
   const setRole = (role: RoleType) => {
     if (dashboardRoutes[role]) {
       setCurrentRole(role);
@@ -94,10 +116,28 @@ export function RoleProvider({ children }: { children: React.ReactNode }) {
   };
 
   const redirectToDashboard = () => {
+    let user = currentUser;
+    if (!user && typeof window !== "undefined") {
+      const savedUser = localStorage.getItem("upaj_user");
+      if (savedUser) {
+        try {
+          user = JSON.parse(savedUser);
+        } catch (e) {}
+      }
+    }
+
+    if (user && user.role) {
+      const userRole = user.role.toUpperCase().replace(/\s+/g, "_") as RoleType;
+      const route = dashboardRoutes[userRole];
+      if (route) {
+        router.push(route);
+        return;
+      }
+    }
+
     if (dashboardRoute) {
       router.push(dashboardRoute);
     } else {
-      // General login fallback
       router.push("/");
     }
   };

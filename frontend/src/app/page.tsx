@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast, Toaster } from "react-hot-toast";
 import { useRouter } from "next/navigation";
@@ -25,7 +25,7 @@ import { useLanguage, LanguageType } from "../context/LanguageContext";
 export default function LoginPage() {
   const router = useRouter();
   
-  const { login, signup } = useAuth();
+  const { login, signup, isAuthenticated, loading } = useAuth();
   const { redirectToDashboard, setRole } = useRole();
   const { currentLanguage, changeLanguage, translate } = useLanguage();
 
@@ -74,18 +74,17 @@ export default function LoginPage() {
 
   const selectedSignUpRole = watchSignUp("role");
 
+  useEffect(() => {
+    if (!loading && isAuthenticated) {
+      redirectToDashboard();
+    }
+  }, [loading, isAuthenticated, redirectToDashboard]);
+
   // Multilingual Switcher List
   const languageOptions = [
-    { code: "English", label: "English" },
-    { code: "Hindi", label: "हिन्दी" },
-    { code: "Telugu", label: "తెలుగు" },
-    { code: "Tamil", label: "தமிழ்" },
-    { code: "Kannada", label: "ಕನ್ನಡ" },
-    { code: "Malayalam", label: "മലയാളం" },
-    { code: "Marathi", label: "मराठी" },
-    { code: "Gujarati", label: "ગુજરાતી" },
-    { code: "Bengali", label: "বাংলা" },
-    { code: "Punjabi", label: "ਪੰਜਾਬੀ" }
+    { code: "English", label: "English 🇬🇧" },
+    { code: "Hindi", label: "हिन्दी 🇮🇳" },
+    { code: "Telugu", label: "తెలుగు 🇮🇳" }
   ];
 
   const handleLanguageChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -105,22 +104,26 @@ export default function LoginPage() {
       return;
     }
 
+    let shouldResetSubmitting = true;
     try {
       const success = await login(identifier, loginMethod === "email" ? data.password : data.otp);
       if (success) {
+        shouldResetSubmitting = false;
         toast.success("Login successful! Welcome back.");
         
         // Wait minor delay, then resolve dashboard redirect
         setTimeout(() => {
           redirectToDashboard();
-        }, 800);
+        }, 300);
       } else {
         toast.error("Invalid credentials. Try guest profiles: admin@upaj.in, dmo@upaj.in, pharmacist@upaj.in");
       }
     } catch (e: any) {
       toast.error("Network communication failure. Please start FastAPI backend service.");
     } finally {
-      setIsSubmitting(false);
+      if (shouldResetSubmitting) {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -153,6 +156,29 @@ export default function LoginPage() {
       toast.error("Error creating user profile.");
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleDemoLogin = async (email: string) => {
+    setIsSubmitting(true);
+    let shouldResetSubmitting = true;
+    try {
+      const success = await login(email, "password");
+      if (success) {
+        shouldResetSubmitting = false;
+        toast.success("Demo Login successful! Welcome back.");
+        setTimeout(() => {
+          redirectToDashboard();
+        }, 300);
+      } else {
+        toast.error("Demo login failed.");
+      }
+    } catch (e) {
+      toast.error("Network communication failure.");
+    } finally {
+      if (shouldResetSubmitting) {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -249,7 +275,8 @@ export default function LoginPage() {
 
           {/* TAB: SIGN IN FORM */}
           {activeTab === "signin" && (
-            <form onSubmit={handleSignInSubmit(onSignIn)} className="space-y-4 text-left text-xs">
+            <>
+              <form onSubmit={handleSignInSubmit(onSignIn)} className="space-y-4 text-left text-xs">
               
               {/* Method Switcher */}
               <div className="flex rounded-xl bg-slate-100 p-1 mb-2">
@@ -342,6 +369,78 @@ export default function LoginPage() {
                 )}
               </button>
             </form>
+            {/* Demo Accounts Section */}
+            <div className="mt-6 pt-6 border-t border-slate-100">
+              <h4 className="text-[10px] font-black uppercase text-slate-400 tracking-wider mb-3 text-center">
+                Demo Accounts
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("admin@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as State Auditor
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("dmo@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as DMO
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("superintendent@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Superintendent
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("pharmacist@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Pharmacist
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("doctor@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Doctor
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("nurse@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Nurse
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("labtech@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Lab Technician
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("ambulance@upaj.in")}
+                  className="flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Ambulance Driver
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDemoLogin("supply@upaj.in")}
+                  className="col-span-1 sm:col-span-2 flex items-center justify-center gap-1 py-2 px-2 border border-slate-200 hover:border-blue-900 hover:bg-slate-50 rounded-xl font-bold text-[10px] text-slate-700 transition-colors cursor-pointer"
+                >
+                  Login as Supply Driver
+                </button>
+              </div>
+            </div>
+            </>
           )}
 
           {/* TAB: SIGN UP FORM */}

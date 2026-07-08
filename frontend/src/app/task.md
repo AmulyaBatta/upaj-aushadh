@@ -1,0 +1,10 @@
+- [x] Update `mockUsers` and exports in `AuthContext.tsx`
+- [x] Implement global `<Navbar />` layout injection and CSS overrides in `AuthContext.tsx`
+- [x] Implement role-based route guard checks in `RoleContext.tsx`
+- [x] Implement dropdown click-outside, ESC close, and content details in `Navbar.tsx`
+- [x] Add Demo Accounts buttons and callbacks to `page.tsx` (Login page)
+- [x] Expand `en.json`, `hi.json`, and `te.json` locale files with all custom dashboard strings
+- [x] Overhaul `LanguageContext.tsx` to compile translation map dynamically from locale JSON files
+- [x] Run python refactor script to replace hardcoded strings in .tsx files with t() macro wrappers
+- [x] Verify frontend build
+- [x] Create walkthrough summary

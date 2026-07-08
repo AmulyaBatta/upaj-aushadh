@@ -1,6 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { t } from "@/context/LanguageContext";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
+import { useNotifications } from "../../context/NotificationContext";
 import { 
   User, 
   Bell, 
@@ -17,7 +21,15 @@ import {
   Sparkles,
   Package,
   AlertTriangle,
-  FileText
+  FileText,
+  Camera,
+  ChevronDown,
+  Mail,
+  Phone,
+  MapPin,
+  Building,
+  LogOut,
+  Loader2
 } from "lucide-react";
 
 interface MedicineItem {
@@ -53,6 +65,17 @@ const initialUpdates: RecentUpdateLog[] = [
 ];
 
 export default function InventoryPage() {
+  const router = useRouter();
+  const { currentUser, logout, isAuthenticated, loading } = useAuth();
+  const { notifications, unreadCount, markAsRead, clearNotifications } = useNotifications();
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!loading && !isAuthenticated) {
+      router.push("/");
+    }
+  }, [loading, isAuthenticated, router]);
+
   const [inventory, setInventory] = useState<MedicineItem[]>(initialInventory);
   const [updates, setUpdates] = useState<RecentUpdateLog[]>(initialUpdates);
   const [search, setSearch] = useState<string>("");
@@ -62,6 +85,17 @@ export default function InventoryPage() {
   const [isRequestModalOpen, setIsRequestModalOpen] = useState<boolean>(false);
   const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState<boolean>(false);
+
+  // Dropdown states
+  const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
+  const [isNotifOpen, setIsNotifOpen] = useState<boolean>(false);
+  const [isLoggingOut, setIsLoggingOut] = useState<boolean>(false);
+
+  // Scanner modal states
+  const [isScannerOpen, setIsScannerOpen] = useState<boolean>(false);
+  const [isScanning, setIsScanning] = useState<boolean>(false);
+  const [scanItemVal, setScanItemVal] = useState<string>("Paracetamol 500mg");
+  const [scanSuccessText, setScanSuccessText] = useState<string>("");
 
   const [selectedMedName, setSelectedMedName] = useState<string>("");
   const [updateInvId, setUpdateInvId] = useState<number | null>(null);
@@ -83,6 +117,14 @@ export default function InventoryPage() {
   // Status Alerts
   const [bannerMsg, setBannerMsg] = useState<string>("");
 
+  const getUpdaterName = () => {
+    if (currentUser) {
+      const displayRole = currentUser.role === "PHARMACIST" ? "Pharmacist" : currentUser.role.charAt(0) + currentUser.role.slice(1).toLowerCase().replace(/_/g, ' ');
+      return `${currentUser.name} (${displayRole})`;
+    }
+    return "S. Anusha (Pharmacist)";
+  };
+
   const handleRequestSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsRequestModalOpen(false);
@@ -92,7 +134,7 @@ export default function InventoryPage() {
     const newLog: RecentUpdateLog = {
       id: updates.length + 1,
       medicine: selectedMedName,
-      updated_by: "S. Anusha (Pharmacist)",
+      updated_by: getUpdaterName(),
       time: "Just Now",
       status: "Request Sent"
     };
@@ -124,7 +166,7 @@ export default function InventoryPage() {
     const newLog: RecentUpdateLog = {
       id: updates.length + 1,
       medicine: newMedName,
-      updated_by: "S. Anusha (Pharmacist)",
+      updated_by: getUpdaterName(),
       time: "Just Now",
       status: "Restocked"
     };
@@ -154,7 +196,7 @@ export default function InventoryPage() {
       const newLog: RecentUpdateLog = {
         id: updates.length + 1,
         medicine: targetName,
-        updated_by: "S. Anusha (Pharmacist)",
+        updated_by: getUpdaterName(),
         time: "Just Now",
         status: "Stock Updated"
       };
@@ -165,10 +207,69 @@ export default function InventoryPage() {
   };
 
   const triggerBarcodeScan = () => {
-    setBannerMsg("Scanning Barcode... Please hold medicine box under camera...");
+    setIsScannerOpen(true);
+    setScanSuccessText("");
+    setIsScanning(false);
+  };
+
+  const startScanning = () => {
+    setIsScanning(true);
+    setScanSuccessText("");
+    
     setTimeout(() => {
-      setBannerMsg("Barcode Scanned: [Amoxicillin 250mg | B_AMX_01 | 2027-06-30]. Catalog updated.");
-      setSearch("Amoxicillin");
+      setIsScanning(false);
+      // Play a synthesized beep sound
+      try {
+        const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.15);
+      } catch (e) {
+        console.error(e);
+      }
+
+      const match = scanItemVal === "Ibuprofen 400mg" ? {
+        medicine_name: "Ibuprofen 400mg",
+        batch_number: "B_IBU_02",
+        expiry_date: "2028-06-30",
+        category: "Analgesic"
+      } : (initialInventory.find(item => item.medicine_name.toLowerCase().includes(scanItemVal.toLowerCase())) || {
+        medicine_name: scanItemVal,
+        batch_number: "B_NEW_SCN",
+        expiry_date: "2028-06-30",
+        category: "Analgesic"
+      });
+
+      // If it's a new medicine, add it to inventory state
+      const exists = inventory.some(item => item.medicine_name.toLowerCase() === match.medicine_name.toLowerCase());
+      if (!exists) {
+        const newItem: MedicineItem = {
+          id: inventory.length + 1,
+          medicine_name: match.medicine_name,
+          category: match.category || "Analgesic",
+          batch_number: match.batch_number || "B_NEW_SCN",
+          stock_available: 150,
+          reorder_level: 200,
+          expiry_date: match.expiry_date || "2028-06-30"
+        };
+        setInventory(prev => [...prev, newItem]);
+      }
+
+      setScanSuccessText(`Success! Scanned [${match.medicine_name} | Batch: ${match.batch_number}].`);
+      setSearch(match.medicine_name);
+      
+      // Auto close modal after 1.2s and show a dashboard banner
+      setTimeout(() => {
+        setIsScannerOpen(false);
+        setBannerMsg(`Barcode Scanned: [${match.medicine_name} | ${match.batch_number} | Expiry: ${match.expiry_date}]. Table filtered.`);
+        setTimeout(() => setBannerMsg(""), 4000);
+      }, 1200);
     }, 1500);
   };
 
@@ -183,7 +284,7 @@ export default function InventoryPage() {
   const expiredCount = inventory.filter(item => new Date(item.expiry_date) < new Date()).length;
 
   return (
-    <div className="min-h-screen bg-slate-905 text-slate-100 font-sans antialiased pb-12">
+    <div className="min-h-screen bg-slate-900 text-slate-100 font-sans antialiased pb-12">
       {/* HEADER */}
       <header className="sticky top-0 z-40 w-full border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -194,24 +295,187 @@ export default function InventoryPage() {
                 Inventory Management
               </h1>
               <p className="text-sm font-extrabold text-slate-200">
-                PHC Amaravathi Store Room
+                {currentUser?.facilityName || "PHC Amaravathi"} Store Room
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             <button 
               onClick={triggerBarcodeScan}
-              className="rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-300 hover:text-slate-100 flex items-center gap-1.5 transition-colors"
+              className="rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-bold text-slate-300 hover:text-slate-100 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Maximize className="h-3.5 w-3.5 text-teal-400 animate-pulse" /> Scan Barcode
             </button>
             <button 
               onClick={() => setIsAddModalOpen(true)}
-              className="rounded-lg bg-teal-500 hover:bg-teal-600 px-3.5 py-2 text-xs font-bold text-slate-955 flex items-center gap-1.5 transition-colors"
+              className="rounded-lg bg-teal-500 hover:bg-teal-600 px-3.5 py-2 text-xs font-bold text-slate-955 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Plus className="h-3.5 w-3.5" /> Add Medicine
             </button>
+
+            {/* Notification Bell */}
+            <div className="relative">
+              <button 
+                onClick={() => {
+                  setIsNotifOpen(!isNotifOpen);
+                  setIsProfileOpen(false);
+                }}
+                className="relative rounded-full border border-slate-800 bg-slate-900 p-2 text-slate-300 hover:text-slate-100 focus:outline-none transition-colors cursor-pointer"
+              >
+                <Bell className="h-4 w-4" />
+                {unreadCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-2 w-2 rounded-full bg-rose-500 ring-2 ring-slate-950" />
+                )}
+              </button>
+
+              {isNotifOpen && (
+                <div className="absolute right-0 mt-3 w-80 rounded-xl border border-slate-800 bg-slate-950 p-4 shadow-2xl ring-1 ring-slate-800 z-50 text-left">
+                  <div className="mb-3 flex items-center justify-between border-b border-slate-800 pb-2">
+                    <h3 className="text-xs font-black text-slate-200 uppercase tracking-wider">Alerts & Notifications</h3>
+                    {unreadCount > 0 && (
+                      <span className="rounded bg-rose-955/50 border border-rose-800 px-1.5 py-0.5 text-[10px] font-bold text-rose-450">
+                        {unreadCount} New
+                      </span>
+                    )}
+                  </div>
+                  <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                    {notifications.length === 0 ? (
+                      <p className="text-slate-500 text-center py-4 text-xs">No notifications found.</p>
+                    ) : (
+                      notifications.map((notif) => (
+                        <div 
+                          key={notif.id} 
+                          onClick={() => markAsRead(notif.id)}
+                          className={`p-2 rounded-lg border transition-all cursor-pointer text-xs ${
+                            notif.read 
+                              ? "bg-slate-900/10 border-slate-800/40 opacity-60" 
+                              : "bg-slate-900/60 border-slate-800 hover:border-slate-700"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between font-bold text-slate-200">
+                            <span>{notif.title}</span>
+                            <span className="text-[9px] text-slate-500 font-normal">{notif.time}</span>
+                          </div>
+                          <p className="text-[10px] text-slate-405 mt-0.5 leading-relaxed">{notif.message}</p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                  {notifications.length > 0 && (
+                    <button 
+                      onClick={() => {
+                        clearNotifications();
+                        setIsNotifOpen(false);
+                      }}
+                      className="w-full mt-3 rounded-lg border border-slate-800 hover:bg-slate-900 py-1.5 text-[10px] font-bold text-slate-400 hover:text-slate-200 transition-all text-center uppercase tracking-wider cursor-pointer"
+                    >
+                      Clear All Notifications
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Profile Dropdown */}
+            <div className="relative">
+              <button 
+                onClick={() => {
+                  setIsProfileOpen(!isProfileOpen);
+                  setIsNotifOpen(false);
+                }}
+                className="flex items-center gap-2 border-l border-slate-800 pl-4 focus:outline-none cursor-pointer"
+              >
+                <div className="h-8 w-8 rounded-full bg-teal-500/20 border border-teal-500 flex items-center justify-center text-teal-400 font-bold uppercase text-xs">
+                  {currentUser?.name ? currentUser.name.split(" ").map(n => n[0]).join("").slice(0, 2) : "SA"}
+                </div>
+                <div className="hidden sm:block text-left">
+                  <p className="text-xs font-bold text-slate-300">{currentUser?.name || "S. Anusha"}</p>
+                  <p className="text-[10px] text-slate-500 flex items-center gap-0.5">
+                    {currentUser?.role ? currentUser.role.charAt(0) + currentUser.role.slice(1).toLowerCase().replace(/_/g, ' ') : "Chief Pharmacist"}
+                    <ChevronDown className="h-3 w-3 inline text-slate-500" />
+                  </p>
+                </div>
+              </button>
+
+              {isProfileOpen && (
+                <div className="absolute right-0 mt-3 w-72 rounded-xl border border-slate-800 bg-slate-950 p-4 shadow-2xl ring-1 ring-slate-800 z-50 text-left text-xs">
+                  <div className="px-1 pb-3 border-b border-slate-800 flex items-center gap-2.5">
+                    <div className="h-10 w-10 rounded-full bg-teal-500/25 border border-teal-500 flex items-center justify-center text-teal-400 font-black text-sm uppercase">
+                      {currentUser?.name ? currentUser.name.split(" ").map(n => n[0]).join("").slice(0, 2) : "SA"}
+                    </div>
+                    <div>
+                      <p className="font-extrabold text-slate-200 text-sm leading-tight">{currentUser?.name || "S. Anusha"}</p>
+                      <p className="text-[10px] text-slate-500 font-semibold">{currentUser?.role || "PHARMACIST"}</p>
+                    </div>
+                  </div>
+
+                  <div className="py-3 space-y-2.5 border-b border-slate-800/80">
+                    <div className="flex items-start gap-2">
+                      <Mail className="h-3.5 w-3.5 text-slate-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Email Address</p>
+                        <p className="text-slate-300 text-xs mt-0.5">{currentUser?.email || "pharmacist@upaj.in"}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <Phone className="h-3.5 w-3.5 text-slate-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Mobile Number</p>
+                        <p className="text-slate-300 text-xs mt-0.5">{currentUser?.phone || "+91 9876543213"}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-2">
+                      <Building className="h-3.5 w-3.5 text-slate-500 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Facility Depot</p>
+                        <p className="text-slate-300 text-xs mt-0.5">{currentUser?.facilityName || "PHC Amaravathi"}</p>
+                      </div>
+                    </div>
+
+                    {(currentUser?.district || currentUser?.state) && (
+                      <div className="flex items-start gap-2">
+                        <MapPin className="h-3.5 w-3.5 text-slate-500 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <p className="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Location Jurisdiction</p>
+                          <p className="text-slate-300 text-xs mt-0.5">
+                            {currentUser.district ? `${currentUser.district}, ` : ""}
+                            {currentUser.state || "Andhra Pradesh"}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  <button 
+                    disabled={isLoggingOut}
+                    onClick={() => {
+                      setIsLoggingOut(true);
+                      setTimeout(() => {
+                        logout();
+                        setIsProfileOpen(false);
+                        setIsLoggingOut(false);
+                      }, 1000);
+                    }}
+                    className="w-full mt-3 flex items-center justify-center gap-2 rounded-xl bg-red-600 border-2 border-red-500 hover:bg-red-500 hover:scale-[1.02] active:bg-red-700 active:scale-[0.98] py-3 px-4 text-white transition-all duration-200 ease-in-out font-bold uppercase tracking-wider text-[15px] shadow-lg shadow-red-950/20 cursor-pointer disabled:opacity-75 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 focus:ring-offset-slate-900"
+                  >
+                    {isLoggingOut ? (
+                      <>
+                        <Loader2 className="h-5 w-5 text-white animate-spin" />
+                        Logging out...
+                      </>
+                    ) : (
+                      <>
+                        <LogOut className="h-5 w-5 text-white" />
+                        Logout Session
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -353,8 +617,7 @@ export default function InventoryPage() {
                                 }}
                                 className="rounded bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/50 px-2 py-1 text-[10px] font-bold text-rose-400 transition-all flex items-center gap-1"
                               >
-                                <AlertTriangle className="h-2.5 w-2.5" /> Request Stock
-                              </button>
+                                <AlertTriangle className="h-2.5 w-2.5" />{t("Request Stock")}</button>
                             )}
                           </div>
                         </td>
@@ -424,7 +687,7 @@ export default function InventoryPage() {
             </button>
 
             <form onSubmit={handleRequestSubmit}>
-              <h3 className="text-sm font-bold text-teal-400 uppercase mb-4 flex items-center gap-1.5"><Send className="h-4 w-4" /> Request Replenishment Stock</h3>
+              <h3 className="text-sm font-bold text-teal-400 uppercase mb-4 flex items-center gap-1.5"><Send className="h-4 w-4" />{t("Request Replenishment Stock")}</h3>
               
               <div className="space-y-4 text-xs">
                 <div>
@@ -647,6 +910,113 @@ export default function InventoryPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* BARCODE SCANNER MODAL */}
+      {isScannerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+          <div className="relative w-full max-w-md rounded-2xl border border-slate-800 bg-slate-950 p-6 shadow-2xl ring-1 ring-slate-800 animate-in zoom-in-95 duration-200">
+            <button 
+              onClick={() => setIsScannerOpen(false)}
+              className="absolute right-4 top-4 rounded-full border border-slate-800 bg-slate-900 p-1.5 text-slate-400 hover:text-slate-200 z-10 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div>
+              <h3 className="text-sm font-bold text-teal-400 uppercase mb-4 flex items-center gap-1.5">
+                <Camera className="h-4 w-4 animate-pulse" /> Interactive Barcode Scanner
+              </h3>
+              
+              <div className="space-y-4 text-xs">
+                {/* Viewfinder Screen */}
+                <div className="relative w-full h-48 rounded-xl border border-slate-800 bg-slate-900 overflow-hidden flex flex-col items-center justify-center shadow-inner">
+                  {/* Camera Sim Scanlines */}
+                  <div className="absolute inset-0 bg-[linear-gradient(rgba(18,24,38,0)_95%,rgba(0,0,0,0.35)_95%)] bg-[length:100%_6px] pointer-events-none opacity-40" />
+
+                  {/* Corner Targets */}
+                  <div className="absolute top-4 left-4 w-6 h-6 border-t-2 border-l-2 border-teal-500" />
+                  <div className="absolute top-4 right-4 w-6 h-6 border-t-2 border-r-2 border-teal-500" />
+                  <div className="absolute bottom-4 left-4 w-6 h-6 border-b-2 border-l-2 border-teal-500" />
+                  <div className="absolute bottom-4 right-4 w-6 h-6 border-b-2 border-r-2 border-teal-500" />
+
+                  {/* Moving Sweeping Laser Line */}
+                  {isScanning && (
+                    <>
+                      <div className="absolute left-4 right-4 h-0.5 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] z-10" style={{
+                        animation: 'scanline 1.5s linear infinite',
+                      }} />
+                      <style>{`
+                        @keyframes scanline {
+                          0% { top: 15%; }
+                          50% { top: 85%; }
+                          100% { top: 15%; }
+                        }
+                      `}</style>
+                    </>
+                  )}
+
+                  {/* Scanner Feed Status Message */}
+                  {isScanning ? (
+                    <div className="flex flex-col items-center gap-2 text-teal-400 font-bold z-10">
+                      <RefreshCw className="h-6 w-6 animate-spin" />
+                      <p className="animate-pulse">Decoding Barcode...</p>
+                    </div>
+                  ) : scanSuccessText ? (
+                    <div className="flex flex-col items-center gap-2 text-emerald-400 font-bold z-10 px-4 text-center">
+                      <CheckCircle className="h-8 w-8" />
+                      <p>{scanSuccessText}</p>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-2 text-slate-500 z-10">
+                      <Camera className="h-8 w-8 text-slate-600" />
+                      <p className="text-[11px] font-semibold text-slate-400">Viewfinder Ready. Select Item & Capture.</p>
+                    </div>
+                  )}
+                </div>
+
+                {/* Scan target controller selection */}
+                <div>
+                  <label className="block text-slate-400 font-bold mb-1.5 uppercase tracking-wider text-[10px]">Select Target Medicine Box</label>
+                  <select 
+                    value={scanItemVal} 
+                    onChange={(e) => setScanItemVal(e.target.value)}
+                    disabled={isScanning}
+                    className="w-full rounded-xl border border-slate-800 bg-slate-900 px-4 py-2.5 text-slate-300 focus:border-teal-500 focus:outline-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <option value="Paracetamol 500mg">Paracetamol 500mg (Batch ID: B_PCM_01)</option>
+                    <option value="Amoxicillin 250mg">Amoxicillin 250mg (Batch ID: B_AMX_01)</option>
+                    <option value="ORS Salts">ORS Salts (Batch ID: B_ORS_01)</option>
+                    <option value="Insulin Regular">Insulin Regular (Batch ID: B_INS_01)</option>
+                    <option value="Cetirizine 10mg">Cetirizine 10mg (Batch ID: B_CET_01)</option>
+                    <option value="Ibuprofen 400mg">Ibuprofen 400mg (New Batch ID: B_IBU_02)</option>
+                  </select>
+                  <p className="text-[10px] text-slate-500 mt-1">This simulates holding a barcode sticker under the camera lens.</p>
+                </div>
+              </div>
+
+              {/* Action buttons */}
+              <div className="mt-6 flex justify-end gap-2 text-xs font-bold">
+                <button 
+                  type="button"
+                  onClick={() => setIsScannerOpen(false)}
+                  disabled={isScanning}
+                  className="rounded-xl border border-slate-800 bg-slate-900 px-5 py-2.5 text-slate-300 hover:text-slate-100 disabled:opacity-50 cursor-pointer"
+                >
+                  Close
+                </button>
+                <button 
+                  type="button"
+                  onClick={startScanning}
+                  disabled={isScanning}
+                  className="rounded-xl bg-teal-500 hover:bg-teal-600 disabled:bg-teal-700 px-5 py-2.5 text-slate-955 flex items-center gap-1.5 transition-colors disabled:cursor-not-allowed cursor-pointer"
+                >
+                  {isScanning ? "Scanning..." : "Capture & Scan"}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

@@ -88,7 +88,7 @@ export function FacilityMap({
   }
 
   return (
-    <div className="relative h-72 rounded-2xl border border-slate-805 bg-slate-955 overflow-hidden flex flex-col justify-end text-xs">
+    <div className="relative h-72 rounded-2xl border border-slate-805 bg-slate-950 overflow-hidden flex flex-col justify-end text-xs">
       
       {/* MAP GRID CANVAS BACKGROUND */}
       <div className="absolute inset-0 bg-slate-950 flex items-center justify-center opacity-90">

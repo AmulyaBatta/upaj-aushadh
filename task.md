@@ -1,0 +1,27 @@
+- [x] Update `mockUsers` and exports in `AuthContext.tsx`
+- [x] Implement global `<Navbar />` layout injection and CSS overrides in `AuthContext.tsx`
+- [x] Implement role-based route guard checks in `RoleContext.tsx`
+- [x] Implement dropdown click-outside, ESC close, and content details in `Navbar.tsx`
+- [x] Add Demo Accounts buttons and callbacks to `page.tsx` (Login page)
+- [x] Expand `en.json`, `hi.json`, and `te.json` locale files with all custom dashboard strings
+- [x] Overhaul `LanguageContext.tsx` to compile translation map dynamically from locale JSON files
+- [x] Run python refactor script to replace hardcoded strings in .tsx files with t() macro wrappers
+- [x] Implement full interactivity and modals on State Auditor Dashboard (page.tsx)
+- [x] Implement full interactivity and filter tables on DMO Dashboard (page.tsx)
+- [x] Make all DMO quick auditing action buttons fully functional and interactive
+- [x] Implement full interactivity on Superintendent Dashboard (page.tsx)
+- [x] Implement alloy-based full interactivity on Pharmacist Dashboard (page.tsx)
+- [x] Replace transparent modal backgrounds with valid, solid, opaque Tailwind CSS color tokens
+- [x] Implement full interactivity on Doctor Dashboard (page.tsx)
+- [x] Implement full interactivity on Clerk Dashboard (page.tsx)
+- [x] Implement flex-based full interactivity on Nurse Dashboard (page.tsx)
+- [x] Implement full interactivity on Lab Technician Dashboard (page.tsx)
+- [x] Implement full interactivity on Ambulance Driver Dashboard (page.tsx)
+- [x] Implement full interactivity on Supply Driver Dashboard (page.tsx)
+- [x] Improve visibility and design of the Logout Session button inside profile dropdowns
+- [x] Integrate full Attendance Verification Module to the Pharmacist Dashboard
+- [x] Simplify language selector list to include only English, Hindi, and Telugu with flag symbols
+- [x] Resolve the single-click login flow bug by dynamically resolving dashboard routes
+- [x] Make entire application fully responsive across all viewport sizes
+- [x] Verify frontend build
+- [x] Create walkthrough summary

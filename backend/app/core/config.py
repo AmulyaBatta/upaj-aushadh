@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     # Database
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/upaj_aushadh"
+    DATABASE_URL: str = f"sqlite:///{PROJECT_ROOT / 'database' / 'upaj_aushadh.db'}"
 
     # Security
     SECRET_KEY: str = "supersecretdevelopmentkeythatisverylong1234567890!"

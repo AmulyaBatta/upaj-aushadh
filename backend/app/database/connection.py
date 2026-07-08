@@ -10,11 +10,18 @@ database_url = settings.DATABASE_URL
 if database_url.startswith("postgres://"):
     database_url = database_url.replace("postgres://", "postgresql://", 1)
 
+engine_kwargs = {
+    "pool_pre_ping": True,
+    "future": True,
+}
+
+if database_url.startswith("sqlite"):
+    engine_kwargs["connect_args"] = {"check_same_thread": False}
+
 # Create the SQLAlchemy engine with pool_pre_ping and modern future features enabled
 engine = create_engine(
     database_url,
-    pool_pre_ping=True,
-    future=True,
+    **engine_kwargs,
 )
 
 # Create a sessionmaker for generating database session transactions
